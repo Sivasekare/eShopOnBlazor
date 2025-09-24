@@ -1,0 +1,55 @@
+@namespace eShopLegacyWebForms.Components.ViewSwitcher
+
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.AspNetCore.Http
+@using Microsoft.AspNetCore.Routing
+@using System.Web
+@inject NavigationManager NavigationManager
+@inject IHttpContextAccessor HttpContextAccessor
+@rendermode InteractiveServer
+
+<div id="viewSwitcher">
+    @CurrentView view | <a href="@SwitchUrl" data-ajax="false">Switch to @AlternateView</a>
+</div>
+
+@code {
+    protected string CurrentView { get; private set; }
+    protected string AlternateView { get; private set; }
+    protected string SwitchUrl { get; private set; }
+    
+    [Inject]
+    private ILogger<ViewSwitcher> Logger { get; set; }
+
+    protected override void OnInitialized()
+    {
+        // Determine current view
+        var isMobile = IsMobileView(HttpContextAccessor.HttpContext);
+        CurrentView = isMobile ? "Mobile" : "Desktop";
+
+        // Determine alternate view
+        AlternateView = isMobile ? "Desktop" : "Mobile";
+
+        // Create switch URL
+        var currentUrl = NavigationManager.Uri;
+        var baseUri = NavigationManager.BaseUri;
+        var relativePath = currentUrl.Substring(baseUri.Length - 1);
+        
+        // Create a URL to switch views
+        SwitchUrl = $"/__FriendlyUrls_SwitchView/{AlternateView}?ReturnUrl={HttpUtility.UrlEncode(relativePath)}";
+    }
+
+    private bool IsMobileView(HttpContext context)
+    {
+        if (context == null)
+            return false;
+
+        string userAgent = context.Request.Headers["User-Agent"].ToString();
+        
+        // Simple mobile detection - in a real app, you would use a more robust method
+        return userAgent.Contains("Android") || 
+               userAgent.Contains("iPhone") || 
+               userAgent.Contains("iPad") || 
+               userAgent.Contains("Windows Phone");
+    }
+}

@@ -1,6 +1,6 @@
 ﻿@page "/Catalog/Details/{id:int}"
 @inject ICatalogService CatalogService
-@inject ILogger<Details> Logger
+@inject ILogger<Pages.Catalog.Details> Logger
 
 <h2 class="esh-body-title">Details</h2>
 
@@ -110,7 +110,7 @@
 @code {
     private CatalogItem? _item;
 
-    [Parameter] 
+    [Parameter]
     public int Id { get; set; }
 
     protected override void OnInitialized()
@@ -120,3 +120,5 @@
         _item = CatalogService.FindCatalogItem(Id);
     }
 }
+
+@namespace eShopOnBlazor.Pages.Catalog

@@ -1,11 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
-
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
     <TargetFramework>net8.0</TargetFramework>
-	  <Nullable>enable</Nullable>
-	  <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
-
   <ItemGroup>
     <None Remove="log4Net.xml" />
     <None Remove="Models\Infrastructure\dbo.catalog_brand_hilo.Sequence.sql" />
@@ -16,7 +15,6 @@
     <None Remove="Setup\CatalogItems.zip" />
     <None Remove="Setup\CatalogTypes.csv" />
   </ItemGroup>
-
   <ItemGroup>
     <Content Include="log4Net.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -35,13 +33,10 @@
     <Content Include="Setup\CatalogItems.zip" />
     <Content Include="Setup\CatalogTypes.csv" />
   </ItemGroup>
-
   <ItemGroup>
-    <PackageReference Include="EntityFramework" Version="6.4.4" />
-    <PackageReference Include="log4net" Version="2.0.15"/>
-    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.0.0"/>
-	<PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="8.0.0"/>
+    <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.2" />
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+    <PackageReference Include="log4net" Version="3.0.0" />
   </ItemGroup>
-  
-
 </Project>
